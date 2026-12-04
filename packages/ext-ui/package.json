@@ -1,0 +1,136 @@
+{
+  "name": "agy-byom-ide",
+  "displayName": "BYOM Studio for Antigravity IDE",
+  "description": "Use your own API keys, local LLMs (Ollama, LM Studio, vLLM), and ChatGPT Subscription OAuth inside Antigravity IDE with automatic Remote SSH tunnel bridging.",
+  "publisher": "mito-agy-byom",
+  "version": "0.1.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MitoSmart/agy-byom-ide"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "AI",
+    "Other"
+  ],
+  "extensionKind": [
+    "ui"
+  ],
+  "extensionPack": [
+    "mito-agy-byom.agy-byom-ide-remote"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onView:byomStudio.view"
+  ],
+  "main": "./dist/extension.js",
+  "scripts": {
+    "build": "tsc --noEmit -p tsconfig.json && node ../../node_modules/esbuild/bin/esbuild src/extension.ts --bundle --platform=node --format=cjs --outfile=dist/extension.js --external:vscode --sourcemap"
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "byomStudio",
+          "title": "BYOM Studio",
+          "icon": "media/byom-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "byomStudio": [
+        {
+          "type": "webview",
+          "id": "byomStudio.view",
+          "name": "BYOM Studio"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "agyByom.openStudio",
+        "title": "BYOM: Open BYOM Studio"
+      },
+      {
+        "command": "agyByom.startGateway",
+        "title": "BYOM: Start Local Gateway"
+      },
+      {
+        "command": "agyByom.stopGateway",
+        "title": "BYOM: Stop Managed Gateway"
+      },
+      {
+        "command": "agyByom.syncIdeSettings",
+        "title": "BYOM: Sync Antigravity IDE Settings"
+      },
+      {
+        "command": "agyByom.configureSshTunnel",
+        "title": "BYOM: Configure SSH Host Tunnel (RemoteForward 24180)"
+      },
+      {
+        "command": "agyByom.enableAutoSshExtension",
+        "title": "BYOM: Enable Auto-Install on Remote SSH"
+      },
+      {
+        "command": "agyByom.quickSetup",
+        "title": "BYOM: Quick Setup (Gateway + IDE Routing)"
+      },
+      {
+        "command": "agyByom.enableAlwaysOnEnv",
+        "title": "BYOM: Enable Always-On IDE Routing (Windows User Env)"
+      },
+      {
+        "command": "agyByom.disableAlwaysOnEnv",
+        "title": "BYOM: Disable Always-On IDE Routing"
+      },
+      {
+        "command": "agyByom.createDesktopShortcut",
+        "title": "BYOM: Create Desktop Shortcut (Antigravity IDE BYOM)"
+      }
+    ],
+    "configuration": {
+      "title": "BYOM Studio (agy-byom-ide)",
+      "properties": {
+        "agyByom.releaseRepo": {
+          "type": "string",
+          "default": "MitoSmart/agy-byom-ide",
+          "description": "GitHub repository (owner/repo) used to auto-download agy-byom release binaries."
+        },
+        "agyByom.gatewayUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:24180",
+          "description": "Local agy-byom gateway loopback URL."
+        },
+        "agyByom.autoStartGateway": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically start the local agy-byom gateway when Antigravity IDE launches (without installing a Windows Startup service)."
+        },
+        "agyByom.stopGatewayOnExit": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically stop the IDE-started agy-byom gateway when Antigravity IDE closes."
+        },
+        "agyByom.autoSyncIdeSettings": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically configure jetski.cloudCodeUrl, codeiumDev.disableOneLS, and codeiumDev.languageServerEnv."
+        },
+        "agyByom.autoRegisterRemoteExtension": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically add mito-agy-byom.agy-byom-ide-remote to remote.SSH.defaultExtensions."
+        },
+        "agyByom.binaryPath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional custom path to the agy-byom binary."
+        }
+      }
+    }
+  }
+}
+

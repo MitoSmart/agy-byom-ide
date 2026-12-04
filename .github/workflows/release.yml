@@ -1,0 +1,82 @@
+name: Release & Publish OpenVSX
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-go:
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            goos: linux
+            goarch: amd64
+            ext: ''
+          - os: ubuntu-latest
+            goos: linux
+            goarch: arm64
+            ext: ''
+          - os: macos-latest
+            goos: darwin
+            goarch: arm64
+            ext: ''
+          - os: windows-latest
+            goos: windows
+            goarch: amd64
+            ext: '.exe'
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26'
+      - name: Build binary
+        shell: bash
+        run: |
+          mkdir -p dist
+          GOOS=${{ matrix.goos }} GOARCH=${{ matrix.goarch }} go build -trimpath -ldflags="-s -w" -o "dist/agy-byom-${{ matrix.goos }}-${{ matrix.goarch }}${{ matrix.ext }}" ./cmd/agy-byom
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bin-${{ matrix.goos }}-${{ matrix.goarch }}
+          path: dist/agy-byom-*
+
+  package-and-publish:
+    runs-on: ubuntu-latest
+    needs: build-go
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      - run: npm ci
+      - run: npm run build
+      - run: npm run package
+      - name: Generate SHA256SUMS.txt
+        run: |
+          cp artifacts/agy-byom-* dist/
+          (cd dist && sha256sum agy-byom-* *.vsix > SHA256SUMS.txt)
+      - name: Publish to OpenVSX
+        if: ${{ env.OVSX_PAT != '' }}
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        run: |
+          npx ovsx publish dist/agy-byom-ide-remote-*.vsix
+          npx ovsx publish dist/agy-byom-ide-*.vsix
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-dist
+          path: dist/*
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+out/
+*.vsix
+*.exe
+.vscode-test/
+packages/webview-ui/studio.html
+coverage/
+.DS_Store
+

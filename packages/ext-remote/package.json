@@ -1,0 +1,57 @@
+{
+  "name": "agy-byom-ide-remote",
+  "displayName": "BYOM Remote SSH Bridge",
+  "description": "Remote SSH workspace companion for BYOM Studio (Antigravity IDE). Verifies the forwarded local agy-byom tunnel (127.0.0.1:24180) and syncs remote Antigravity IDE settings.",
+  "publisher": "mito-agy-byom",
+  "version": "0.1.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MitoSmart/agy-byom-ide"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "AI",
+    "Other"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "scripts": {
+    "build": "tsc --noEmit -p tsconfig.json && node ../../node_modules/esbuild/bin/esbuild src/extension.ts --bundle --platform=node --format=cjs --outfile=dist/extension.js --external:vscode --sourcemap"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "agyByomRemote.checkTunnel",
+        "title": "BYOM Remote: Check SSH Tunnel Status"
+      },
+      {
+        "command": "agyByomRemote.syncRemoteSettings",
+        "title": "BYOM Remote: Sync Remote IDE Settings"
+      }
+    ],
+    "configuration": {
+      "title": "BYOM Remote SSH Bridge",
+      "properties": {
+        "agyByomRemote.gatewayUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:24180",
+          "description": "Forwarded local agy-byom gateway URL reachable from the remote host."
+        },
+        "agyByomRemote.autoSyncSettings": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically sync jetski.cloudCodeUrl, codeiumDev.disableOneLS, and codeiumDev.languageServerEnv in the remote IDE session."
+        }
+      }
+    }
+  }
+}
+
