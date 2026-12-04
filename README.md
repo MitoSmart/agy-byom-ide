@@ -1,5 +1,7 @@
 # agy-byom-ide
 
+**English** | [Tiếng Việt](README.vi.md)
+
 **BYOM Studio for Antigravity IDE** — run your own API keys, local LLMs (Ollama, LM Studio, vLLM, llama.cpp), and ChatGPT Subscription OAuth directly inside **Antigravity IDE**, with **IDE-managed gateway lifecycle** and **automatic Remote SSH support** via SSH `RemoteForward`.
 
 Based on the MIT-licensed Go gateway and Studio UI from [minhdevtry/agy-byom](https://github.com/minhdevtry/agy-byom).
@@ -18,7 +20,7 @@ Based on the MIT-licensed Go gateway and Studio UI from [minhdevtry/agy-byom](ht
 
 ## Quick Start
 
-> For the full end-to-end walkthrough (gateway lifecycle, 61-provider catalog, multi-key pool, Remote SSH, and troubleshooting), see [docs/USER_GUIDE.md](docs/USER_GUIDE.md).
+> For the full end-to-end walkthrough (gateway lifecycle, 61-provider catalog, multi-key pool, Remote SSH, and troubleshooting), see [docs/USER_GUIDE.md](docs/USER_GUIDE.md) ([Tiếng Việt](docs/USER_GUIDE.vi.md)).
 
 1. **Install the extension** (`mito-agy-byom.agy-byom-ide`) in Antigravity IDE.
 2. **First-run onboarding** starts automatically (or run **Command Palette → `BYOM: Quick Setup (Gateway + IDE Routing)`**):
